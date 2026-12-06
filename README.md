@@ -75,3 +75,7 @@ The training links are made for this project, so the model may miss real phishin
 See [Security notes](SECURITY.md) and the [project report](report/PhishLens_Project_Report.pdf).
 
 The code is under the MIT license.
+
+Evaluation guide
+
+See the [evaluation guide](docs/evaluation-guide.md) for a repeatable check, result interpretation, and limitations.
