@@ -1,81 +1,43 @@
 PhishLens
+=========
 
-![PhishLens demo](demo/phishlens-demo.gif)
+PhishLens checks links and email text for signs of phishing. It explains why a link was flagged so you can review the warning without opening the page.
 
-The walkthrough scores an inert example URL locally; the app does not open it.
-
-PhishLens checks links and email text for signs of phishing. It explains which signs led to each score. It can also check a list of links at once. It does not open links during a normal check.
-
-Design Project II, Semester IV (2024 to 2025), B.Tech Cyber Security, Hindustan Institute of Technology and Science. Project by Malepati Sree Harsha.
-
-[![coverage](https://codecov.io/gh/harshacreate/PhishLens/branch/main/graph/badge.svg)](https://codecov.io/gh/harshacreate/PhishLens)
-
-![PhishLens result](docs/screenshots/02-phishing-verdict.png)
-
-Results
-
-The model was trained with links made for this project. I also checked it on a separate set of public links. That set had the same number of phishing and likely-safe links, so its precision score does not show how it will work for all users.
-
-Model precision: 0.986
-
-Model recall: 0.401
-
-Model F1 score: 0.570
-
-Hybrid precision: 0.982
-
-Hybrid recall: 0.416
-
-Hybrid F1 score: 0.584
-
-On a small hand-written test, the model alone found 1 of 10 phishing links. Extra checks for look-alike names raised this to 9 of 10, with no false alerts on 12 safe examples. This is a small test, not proof of how it will work on real links. See [Real data notes](docs/REAL_DATA.md) for test details.
+I built PhishLens for Design Project II in my cybersecurity degree at Hindustan Institute of Technology and Science.
 
 What it does
+------------
 
-Checks parts of a link and explains the result.
+- Highlights suspicious parts of a link and common warning signs in email text.
+- Checks up to 25 links at a time and exports a report.
+- Compares predictions from four models.
 
-Checks email text for common warning signs.
+[Watch the demo](demo/phishlens-demo.gif) · [View a sample result](docs/screenshots/02-phishing-verdict.png)
 
-Checks up to 25 links at once and can save a report.
+Run locally
+-----------
 
-Compares four models.
+Install Docker with Docker Compose. From the project folder, run this command.
 
-Can look up public domain details if the user says they are allowed to check the domain.
+    docker compose up -d --build
 
-Run it
+Open [PhishLens](http://127.0.0.1:8102). Try a sample link and read the reasons behind its score. Leave optional domain lookups off for a local review.
 
-After a version tag has been published to GHCR:
+To stop the services, run this command.
 
-```bash
-docker run --rm -p 127.0.0.1:8102:8000 ghcr.io/harshacreate/phishlens:latest
-```
+    docker compose down
 
-With Docker:
+Tests
+-----
 
-```bash
-docker compose up --build -d
-open http://localhost:8102
-```
+On macOS or Linux, run these commands from the project folder with Python 3.12.
 
-Without Docker:
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+    python -m pytest -q
+    python -m phishlens.evaluate
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-make test
-make evaluate
-make run
-```
+The model trains on generated examples. On a separate public dataset, adding rules detected 486 more phishing domains and produced 63 more false alerts. A low score cannot guarantee a link is safe.
 
-Limits and safety
-
-The training links are made for this project, so the model may miss real phishing links. The public-link test used a balanced sample and does not show how the app will work for everyone. The app does not open links during a normal check. Optional domain checks need user approval and block local or private addresses.
-
-See [Security notes](SECURITY.md) and the [project report](report/PhishLens_Project_Report.pdf).
-
-The code is under the MIT license.
-
-Evaluation guide
-
-See the [evaluation guide](docs/evaluation-guide.md) for a repeatable check, result interpretation, and limitations.
+[Evaluation guide](docs/evaluation-guide.md) · [Public dataset results](docs/REAL_DATA.md) · [Security notes](SECURITY.md) · [Project overview](PROJECT_OVERVIEW.md)
